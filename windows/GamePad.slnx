@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GamePad.App/GamePad.App.csproj" />
+    <Project Path="src/GamePad.Communication/GamePad.Communication.csproj" />
+    <Project Path="src/GamePad.Core/GamePad.Core.csproj" />
+    <Project Path="src/GamePad.Input/GamePad.Input.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/GamePad.Tests/GamePad.Tests.csproj" />
+  </Folder>
+</Solution>

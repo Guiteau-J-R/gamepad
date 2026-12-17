@@ -1,0 +1,17 @@
+# .NET
+windows/**/bin/
+windows/**/obj/
+windows/.vs/
+*.user
+TestResults/
+
+# IDE / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Gradle output of local Expo modules
+mobile/modules/*/android/build/
+mobile/modules/*/android/.gradle/

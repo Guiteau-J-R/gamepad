@@ -1,0 +1,49 @@
+{
+  "protocol": 1,
+  "note": "Plaintext layout vectors: payload not encrypted, tag zeroed. See PROTOCOL.md section 5.",
+  "vectors": [
+    {
+      "name": "idle_empty_state",
+      "session": 1,
+      "seq": 1,
+      "keys": [],
+      "buttons": 0,
+      "move_x": 0,
+      "move_y": 0,
+      "scroll_v": 0,
+      "scroll_h": 0,
+      "hex": "010101000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "w_shift_up_left_click_moving",
+      "session": 305419896,
+      "seq": 42,
+      "keys": [
+        17,
+        42,
+        200
+      ],
+      "buttons": 1,
+      "move_x": -5,
+      "move_y": 300,
+      "scroll_v": 0,
+      "scroll_h": 0,
+      "hex": "0101785634122a000000000002000004000000000000000000000000000000000000000100000000000001fbffffff2c010000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "all_buttons_extremes",
+      "session": 4294967295,
+      "seq": 4294967295,
+      "keys": [
+        1,
+        255
+      ],
+      "buttons": 31,
+      "move_x": 2147483647,
+      "move_y": -2147483648,
+      "scroll_v": 120,
+      "scroll_h": -120,
+      "hex": "0101ffffffffffffffff02000000000000000000000000000000000000000000000000000000000000801fffffff7f000000807800000088ffffff00000000000000000000000000000000"
+    }
+  ]
+}

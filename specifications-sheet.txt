@@ -1,0 +1,728 @@
+# **CAHIER DES CHARGES**
+
+## **Application de contrôle PC pour le gaming — GamePad**
+
+**Document de spécifications**
+
+Version 1.1 — 2026-12-16
+
+**Modifications par rapport à la version 1.0 :** abandon de la connexion Bluetooth ; remplacement de WebSocket par un protocole UDP par état ; capture tactile native (Kotlin) en mode jeu ; verrou Wi-Fi faible latence ; option d'exécution en administrateur ; plan de réalisation détaillé.
+
+# **GamePad**
+
+**Application mobile de contrôle sans fil pour jeux PC**
+
+| Élément               | Description                            |
+| --------------------- | -------------------------------------- |
+| Nature                | Application mobile et logiciel Windows |
+| Plateforme mobile     | Android                                |
+| Plateforme ordinateur | Windows 10/11                          |
+| Connexion             | Wi-Fi (UDP, faible latence)            |
+| Utilisateurs cibles   | Joueurs PC                             |
+| Architecture          | Client mobile / compagnon Windows      |
+| Backend               | Non requis pour le MVP                 |
+| Langue initiale       | Français et anglais envisageables      |
+
+## **1. Présentation générale du projet**
+
+### **1.1. Contexte**
+
+Le projet consiste à développer une application mobile permettant d'utiliser un smartphone comme contrôleur externe pour les jeux exécutés sur un ordinateur Windows.
+
+L'application transforme l'écran tactile du smartphone en une surface de contrôle entièrement personnalisable, sur laquelle l'utilisateur peut disposer des touches de clavier, un trackpad virtuel et différents boutons de souris.
+
+Le système communique avec un logiciel compagnon installé sur l'ordinateur, chargé de recevoir les commandes et de les convertir en événements clavier et souris reconnus par Windows.
+
+### **1.2. Objectifs du projet**
+
+Les objectifs principaux sont :
+
+- Transformer un smartphone en contrôleur de jeu PC.
+- Permettre la personnalisation complète de l'interface de contrôle.
+- Reproduire les principales fonctionnalités d'un clavier et d'une souris.
+- Assurer une communication sans fil à faible latence.
+- Permettre la création de configurations adaptées à différents jeux.
+- Fonctionner sans connexion Internet et sans compte utilisateur.
+
+### **1.3. Périmètre général**
+
+Le système comprend deux applications complémentaires :
+
+1. Une application Android destinée à l'utilisateur.
+2. Un logiciel Windows chargé de communiquer avec le smartphone et de transmettre les commandes au système d'exploitation.
+
+## **2. Description fonctionnelle de l'application mobile**
+
+### **2.1. Gestion de la connexion**
+
+L'application devra permettre à l'utilisateur de connecter son smartphone à un ordinateur Windows.
+
+Fonctionnalités attendues :
+
+- Détection des ordinateurs disponibles sur le réseau local.
+- Connexion manuelle à partir d'une adresse IP.
+- Association sécurisée entre le smartphone et l'ordinateur (code QR ou code PIN).
+- Connexion via Wi-Fi.
+- Affichage de l'état de la connexion.
+- Déconnexion manuelle.
+- Reconnexion automatique à un appareil précédemment associé.
+- Gestion des interruptions de communication.
+
+La connexion Bluetooth n'est pas retenue : elle n'apporte pas de gain de latence par rapport au Wi-Fi et présente un risque technique élevé côté Android. Un mode filaire USB (partage de connexion) pourra être ajouté ultérieurement en réutilisant le même protocole (voir section 10).
+
+Pendant une session de jeu, l'application devra activer le mode Wi-Fi faible latence d'Android (`WIFI_MODE_FULL_LOW_LATENCY`, Android 10 et versions ultérieures) afin d'éviter les pics de latence liés à l'économie d'énergie.
+
+### **2.2. Gestion des profils de jeux**
+
+L'utilisateur devra pouvoir créer plusieurs profils de configuration.
+
+Chaque profil représentera une configuration de contrôleur adaptée à un jeu particulier.
+
+Fonctionnalités :
+
+- Créer un profil.
+- Modifier un profil.
+- Supprimer un profil.
+- Dupliquer un profil.
+- Définir le nom du jeu.
+- Associer une disposition de contrôleur.
+- Activer un profil.
+- Exporter et importer des configurations.
+
+Exemple de profils : HITMAN, GTA, Minecraft et configuration personnalisée.
+
+### **2.3. Gestion du contrôleur personnalisable**
+
+L'application devra proposer un éditeur permettant de créer librement une interface de contrôle.
+
+L'utilisateur pourra :
+
+- Ajouter un composant.
+- Déplacer un composant par glisser-déposer.
+- Modifier ses dimensions.
+- Modifier son apparence.
+- Modifier sa transparence.
+- Modifier sa couleur.
+- Supprimer un composant.
+- Dupliquer un composant.
+- Enregistrer la configuration.
+
+L'espace de travail devra s'adapter aux différentes tailles d'écran et prendre en charge le mode paysage.
+
+Les positions seront enregistrées sous forme de coordonnées normalisées afin de préserver les dispositions sur différents appareils.
+
+### **2.4. Gestion des touches du clavier**
+
+L'éditeur devra proposer un composant permettant d'ajouter des touches de clavier virtuelles.
+
+**Touches disponibles :**
+
+- Lettres : A à Z.
+- Chiffres : 0 à 9.
+- Touches fonctionnelles : F1 à F12.
+- Touches directionnelles.
+- Touches spéciales : Shift, Ctrl, Alt, Tab, Esc, Enter, Space, Backspace.
+- Touches de navigation et de contrôle.
+
+**Comportements possibles :**
+
+| Comportement | Description                                        |
+| ------------ | -------------------------------------------------- |
+| Hold         | Maintenir la touche tant que le doigt reste appuyé |
+| Tap          | Générer une pression courte                        |
+| Toggle       | Activer ou désactiver un état persistant           |
+| Combination  | Déclencher une combinaison de touches              |
+
+L'application devra gérer plusieurs touches simultanément.
+
+### **2.5. Gestion du trackpad virtuel**
+
+L'application devra intégrer une surface tactile permettant de contrôler le curseur de la souris de l'ordinateur.
+
+Le fonctionnement sera basé sur le déplacement relatif.
+
+Le déplacement du doigt sur le trackpad produira un déplacement correspondant du curseur sur l'ordinateur, sans dépendre de la position initiale du curseur.
+
+**Fonctionnalités :**
+
+- Déplacement horizontal et vertical du curseur.
+- Réglage de la sensibilité.
+- Réglage de l'accélération.
+- Possibilité de désactiver l'accélération.
+- Gestion du défilement vertical et horizontal par geste.
+- Gestion du déplacement continu.
+- Gestion du maintien du déplacement pendant un glissement.
+
+**Gestes proposés :**
+
+| Geste                                  | Action                 |
+| -------------------------------------- | ---------------------- |
+| Un doigt                               | Déplacement du curseur |
+| Deux doigts                            | Défilement             |
+| Glissement avec bouton gauche maintenu | Glisser-déposer        |
+
+Le tap-to-click ne sera pas activé par défaut, puisque les boutons de souris seront disponibles séparément.
+
+### **2.6. Gestion des boutons de souris**
+
+L'utilisateur devra pouvoir ajouter des boutons de souris indépendamment du trackpad.
+
+Boutons disponibles :
+
+- Clic gauche.
+- Clic droit.
+- Clic central.
+- Bouton supplémentaire 4.
+- Bouton supplémentaire 5.
+
+Chaque bouton devra être personnalisable.
+
+**Paramètres :**
+
+- Position.
+- Dimensions.
+- Couleur.
+- Forme.
+- Transparence.
+- Libellé.
+- Comportement.
+
+Les boutons devront prendre en charge les actions suivantes :
+
+- Pression simple.
+- Maintien.
+- Double-clic.
+
+Un clic maintenu devra pouvoir être combiné au déplacement du trackpad afin de réaliser des opérations de glisser-déposer.
+
+### **2.7. Gestion des interactions simultanées**
+
+Le système devra supporter le multi-touch.
+
+Exemples :
+
+- Maintenir W tout en déplaçant la souris.
+- Maintenir Shift et W simultanément.
+- Maintenir le clic gauche tout en déplaçant le curseur.
+- Utiliser plusieurs touches et boutons de souris simultanément.
+
+Les interactions clavier et souris devront être traitées indépendamment.
+
+### **2.8. Gestion des paramètres**
+
+L'application devra proposer une interface de configuration générale comprenant :
+
+- Sensibilité de la souris.
+- Accélération du curseur.
+- Orientation du contrôleur.
+- Apparence générale.
+- Transparence des composants.
+- Préférences de connexion.
+- Gestion des appareils associés.
+
+## **3. Description fonctionnelle du logiciel Windows**
+
+Le logiciel Windows sera installé sur l'ordinateur et fonctionnera en arrière-plan.
+
+### **3.1. Gestion des connexions**
+
+Le logiciel devra :
+
+- Détecter les demandes de connexion.
+- Accepter les appareils autorisés.
+- Gérer les connexions Wi-Fi.
+- Identifier les appareils associés.
+- Maintenir la communication.
+- Détecter les interruptions.
+- Permettre la reconnexion.
+
+### **3.2. Gestion des entrées clavier**
+
+Le logiciel devra convertir les événements reçus en véritables événements clavier Windows.
+
+Fonctionnalités :
+
+- Simulation des pressions de touches.
+- Simulation des relâchements.
+- Gestion des touches maintenues.
+- Gestion des combinaisons.
+- Gestion des pressions simultanées.
+- Prévention des touches bloquées.
+
+### **3.3. Gestion des entrées souris**
+
+Le logiciel devra convertir les événements reçus en événements souris Windows.
+
+Fonctionnalités :
+
+- Déplacement relatif du curseur.
+- Clic gauche.
+- Clic droit.
+- Clic central.
+- Boutons supplémentaires.
+- Défilement vertical et horizontal.
+- Maintien des boutons.
+- Glisser-déposer.
+
+### **3.4. Gestion des états d'entrée**
+
+Le logiciel devra maintenir un état des touches et boutons actuellement activés.
+
+En cas de déconnexion ou d'interruption prolongée, il devra automatiquement libérer les touches et boutons maintenus.
+
+Une commande de synchronisation permettra également de réinitialiser l'état des entrées après une reconnexion.
+
+### **3.5. Interface Windows**
+
+L'application Windows devra proposer :
+
+- Une interface de connexion.
+- Une liste des appareils associés.
+- Un indicateur de connexion.
+- Des paramètres de démarrage.
+- Une option de lancement automatique.
+- Une option d'exécution en tant qu'administrateur, nécessaire pour contrôler les jeux lancés avec des droits élevés.
+- Une icône dans la zone de notification Windows.
+- Une commande permettant de fermer proprement le logiciel.
+
+## **4. Architecture technique**
+
+### **4.1. Architecture générale**
+
+**APPLICATION ANDROID**
+
+React Native / TypeScript (interface, éditeur, profils)
+
+Module natif Kotlin (capture tactile et envoi des paquets en mode jeu)
+
+Éditeur · Profils · Clavier · Trackpad · Souris
+
+**COUCHE DE COMMUNICATION**
+
+**Wi-Fi**
+
+Canal de contrôle TCP + TLS · Canal de jeu UDP (protocole par état, chiffré)
+
+**APPLICATION WINDOWS**
+
+C# / .NET
+
+Connexion · Traitement · Gestion des états
+
+**Clavier**
+
+Windows SendInput
+
+**Souris**
+
+Windows SendInput
+
+**Jeu Windows**
+
+### **4.2. Technologies recommandées**
+
+| Composant               | Technologie                                  |
+| ----------------------- | -------------------------------------------- |
+| Application mobile      | React Native + TypeScript                    |
+| Environnement mobile    | Expo Development Build                       |
+| Stockage mobile         | SQLite                                       |
+| Application Windows     | C# / .NET 10 LTS                             |
+| Interface Windows       | WPF                                          |
+| Communication de jeu    | UDP (paquets d'état, environ 125 Hz)         |
+| Canal de contrôle       | TCP + TLS (association, paramètres)          |
+| Découverte              | mDNS / DNS-SD                                |
+| Chiffrement des paquets | ChaCha20-Poly1305 (clé issue de l'association) |
+| Capture tactile (jeu)   | Module natif Kotlin (Expo Modules API)       |
+| Simulation clavier      | Windows SendInput                            |
+| Simulation souris       | Windows SendInput                            |
+| Protocole               | Binaire compact (jeu), JSON (contrôle)       |
+
+Les gains de latence attendus (UDP, capture native, verrou Wi-Fi) devront être mesurés sur les appareils cibles dès la phase 2.
+
+### **4.3. Architecture logicielle Windows**
+
+Le logiciel Windows devra être organisé en modules indépendants :
+
+- `GamePad.App` : interface graphique.
+- `GamePad.Core` : logique centrale.
+- `GamePad.Communication` : découverte mDNS, canal de contrôle TCP/TLS, récepteur UDP.
+- `GamePad.Input` : traitement des entrées.
+- `GamePad.Tests` : tests automatisés.
+
+Le module Input comprendra notamment :
+
+- `KeyboardInputProcessor`
+- `MouseInputProcessor`
+- `InputStateManager`
+- `WindowsInputService`
+
+### **4.4. Architecture logicielle mobile**
+
+L'application mobile sera structurée autour des modules suivants :
+
+- `ControllerEditor` : édition des dispositions.
+- `ControllerRenderer` : affichage des composants.
+- `KeyboardManager` : gestion des touches.
+- `TrackpadManager` : gestion du déplacement de la souris.
+- `MouseButtonManager` : gestion des boutons.
+- `ProfileManager` : gestion des profils.
+- `ConnectionManager` : découverte, association et canal de contrôle.
+- `NativeInputEngine` (Kotlin) : en mode jeu, capture des contacts tactiles, calcul de l'état des entrées et envoi des paquets UDP, sans passer par le thread JavaScript.
+- `StorageManager` : persistance locale.
+
+En mode jeu, une vue native transparente superposée au contrôleur capte les contacts tactiles. React Native conserve le rendu visuel ; le retour visuel d'appui lui est notifié de façon asynchrone, sans retarder l'envoi des entrées.
+
+### **4.5. Communication et protocole**
+
+Les deux applications devront partager un protocole commun, organisé en deux canaux.
+
+**Canal de contrôle (TCP + TLS)** : découverte, association, authentification, échange de la clé de session et paramètres. Messages au format JSON.
+
+**Canal de jeu (UDP)** : transmission des entrées. Plutôt que d'envoyer des événements isolés (pression, relâchement), le smartphone envoie en continu l'**état complet** des entrées.
+
+Contenu d'un paquet d'état (75 octets, entiers en little-endian ; spécification détaillée dans `protocol/PROTOCOL.md`) :
+
+| Champ                  | Taille       | Description                                          |
+| ---------------------- | ------------ | ---------------------------------------------------- |
+| `version`              | 1 octet      | Version du protocole                                 |
+| `type`                 | 1 octet      | Type de paquet (1 = état)                            |
+| `session`              | 4 octets     | Identifiant de session issu de l'association         |
+| `seq`                  | 4 octets     | Numéro de séquence croissant                         |
+| `keys`                 | 32 octets    | Bitmap des 256 touches (codes de balayage) maintenues |
+| `buttons`              | 1 octet      | Bitmap des boutons de souris 1 à 5 maintenus         |
+| `move_x`, `move_y`     | 2 × 4 octets | Compteurs cumulés du déplacement du curseur          |
+| `scroll_v`, `scroll_h` | 2 × 4 octets | Compteurs cumulés du défilement                      |
+| `tag`                  | 16 octets    | Code d'authentification (ChaCha20-Poly1305)          |
+
+Règles de fonctionnement :
+
+- Fréquence d'envoi : environ toutes les 8 ms (125 Hz) pendant une interaction et immédiatement à chaque changement d'état ; environ 20 Hz au repos, ce qui sert de signal de présence.
+- Le logiciel Windows compare chaque état reçu au précédent et en déduit les pressions et relâchements à simuler.
+- Les paquets dont le numéro de séquence n'est pas supérieur au dernier reçu sont ignorés (ordre et doublons).
+- Les compteurs de déplacement étant cumulés, la perte d'un paquet n'entraîne aucune perte de mouvement : le paquet suivant rattrape l'écart, sans accumulation de mouvements obsolètes.
+- Une pression courte (tap, clic) reste présente dans l'état pendant au moins 30 ms afin d'être transmise même en cas de perte d'un paquet.
+- En l'absence de paquet valide pendant 500 ms, le logiciel Windows libère automatiquement toutes les touches et tous les boutons.
+- Les paquets non authentifiés sont rejetés.
+
+Correspondance avec les événements de la version 1.0 :
+
+| Événement v1.0                          | Équivalent                                     |
+| --------------------------------------- | ---------------------------------------------- |
+| `key_down` / `key_up`                   | Changement d'un bit de `keys`                  |
+| `mouse_button_down` / `mouse_button_up` | Changement d'un bit de `buttons`               |
+| `mouse_move`                            | Variation de `move_x` / `move_y`               |
+| `mouse_scroll`                          | Variation de `scroll_v` / `scroll_h`           |
+| `heartbeat`                             | Envoi périodique de l'état au repos            |
+| `release_all`                           | Paquet d'état vide ou expiration du délai      |
+| `state_sync`                            | Implicite : chaque paquet contient l'état complet |
+
+## **5. Gestion des données**
+
+Le MVP ne nécessitera pas de serveur central ni de base de données distante.
+
+Toutes les configurations seront conservées localement sur le smartphone.
+
+### **5.1. Entités principales**
+
+| Entité      | Description                      |
+| ----------- | -------------------------------- |
+| Device      | Ordinateur associé               |
+| Profile     | Profil de jeu                    |
+| Layout      | Disposition du contrôleur        |
+| Component   | Élément placé sur la disposition |
+| AppSettings | Paramètres généraux              |
+
+### **5.2. Informations d'un composant**
+
+Chaque composant devra contenir :
+
+- Identifiant unique.
+- Type de composant.
+- Position X et Y.
+- Largeur et hauteur.
+- Apparence.
+- Transparence.
+- Paramètres spécifiques.
+- Comportement.
+
+Les positions et dimensions seront exprimées en valeurs normalisées entre 0 et 1.
+
+### **5.3. Gestion des profils**
+
+L'utilisateur devra pouvoir :
+
+- Enregistrer plusieurs configurations.
+- Modifier une configuration.
+- Dupliquer une configuration.
+- Supprimer une configuration.
+- Exporter une configuration.
+- Importer une configuration.
+
+## **6. Exigences non fonctionnelles**
+
+### **6.1. Performance**
+
+- Communication à faible latence.
+- Traitement continu des événements.
+- Absence d'accumulation de mouvements de souris obsolètes.
+- Envoi des entrées indépendant du thread JavaScript.
+- Absence de pics de latence liés à l'économie d'énergie Wi-Fi.
+- Gestion simultanée des entrées.
+- Faible consommation de ressources sur Windows.
+- Interface mobile fluide.
+
+### **6.2. Fiabilité**
+
+- Détection des pertes de connexion.
+- Libération automatique des entrées bloquées.
+- Reconnexion sans redémarrage du logiciel.
+- Protection contre les événements dupliqués.
+- Gestion des erreurs de communication.
+
+### **6.3. Sécurité**
+
+- Association contrôlée des appareils.
+- Authentification lors de la connexion.
+- Protection contre les connexions non autorisées.
+- Canal de contrôle chiffré (TLS) ; paquets de jeu chiffrés et authentifiés (ChaCha20-Poly1305).
+- Aucune exposition publique du service Windows.
+- Aucun envoi de données vers un serveur externe.
+
+Le logiciel Windows devra écouter uniquement sur les interfaces réseau nécessaires et appliquer un mécanisme d'autorisation des appareils associés.
+
+### **6.4. Compatibilité**
+
+Le système devra être testé avec :
+
+- Android.
+- Windows 10 et Windows 11.
+- Différentes tailles d'écran Android.
+- Différents réseaux Wi-Fi (2,4 GHz et 5 GHz).
+- Jeux lancés avec et sans droits administrateur.
+
+La compatibilité avec les jeux sera évaluée individuellement. Certains jeux, notamment ceux utilisant des systèmes anti-triche, peuvent bloquer les entrées simulées : Windows marque comme injectées les entrées produites par SendInput. La compatibilité avec les jeux cibles devra être vérifiée dès la phase 1. Une solution matérielle (voir section 10) permettrait de contourner cette limite.
+
+## **7. Périmètre du MVP**
+
+Le MVP doit permettre de disposer d'un produit réellement utilisable pour jouer, sans chercher à intégrer toutes les fonctionnalités envisageables.
+
+| Fonctionnalité                    | MVP                             |
+| --------------------------------- | ------------------------------- |
+| Association smartphone/ordinateur | Oui                             |
+| Connexion Wi-Fi                   | Oui                             |
+| Connexion Bluetooth               | Non (abandonnée)                |
+| Mode filaire USB                  | Non (version ultérieure)        |
+| Capture tactile native            | Oui                             |
+| Création de profils               | Oui                             |
+| Éditeur de contrôleur libre       | Oui                             |
+| Touches clavier personnalisées    | Oui                             |
+| Trackpad relatif                  | Oui                             |
+| Clic gauche et droit              | Oui                             |
+| Clic central                      | Oui                             |
+| Boutons supplémentaires 4 et 5    | Oui                             |
+| Réglage de sensibilité            | Oui                             |
+| Multi-touch                       | Oui                             |
+| Maintien des touches et boutons   | Oui                             |
+| Défilement                        | Oui                             |
+| Sauvegarde locale                 | Oui                             |
+| Export/import des profils         | Oui                             |
+| Joystick analogique               | Non                             |
+| Macros avancées                   | Non                             |
+| Gyroscope                         | Non                             |
+| Synchronisation cloud             | Non                             |
+| Création de comptes               | Non                             |
+
+## **8. Plan de réalisation**
+
+Durées indicatives, pour un développeur à temps plein.
+
+| Phase | Travaux                                        | Durée      | Livrable                               |
+| ----- | ---------------------------------------------- | ---------- | -------------------------------------- |
+| 0     | Fondations et protocole                        | 1 sem.     | Projets initialisés, protocole figé    |
+| 1     | Moteur d'entrées Windows                       | 2 sem.     | Prototype Windows                      |
+| 2     | Liaison Wi-Fi UDP, association, module natif   | 2 à 3 sem. | Smartphone pilotant le PC              |
+| 3     | Interface mobile de contrôle                   | 2 à 3 sem. | Premier contrôleur jouable             |
+| 4     | Éditeur de disposition                         | 2 à 3 sem. | Éditeur personnalisable                |
+| 5     | Profils et stockage                            | 1 à 2 sem. | Gestion des configurations             |
+| 6     | Optimisation, tests et diffusion               | 2 sem.     | MVP 1.0                                |
+
+Durée totale estimée : 12 à 16 semaines.
+
+### **8.1. Phase 0 — Fondations et protocole**
+
+- Solution Windows : `GamePad.App` (WPF), `GamePad.Core`, `GamePad.Communication`, `GamePad.Input`, `GamePad.Tests` sur .NET 10.
+- Application mobile : React Native + TypeScript, Expo Development Build, squelette du module natif Kotlin.
+- Spécification du protocole (section 4.5) : format binaire des paquets, table des codes de balayage, messages du canal de contrôle.
+- Intégration continue pour les deux projets.
+
+Critère de sortie : les deux projets compilent ; le protocole est relu et figé.
+
+### **8.2. Phase 1 — Moteur d'entrées Windows**
+
+- `WindowsInputService` : SendInput avec codes de balayage.
+- `KeyboardInputProcessor` et `MouseInputProcessor`.
+- `InputStateManager` : comparaison des états successifs, libération générale des entrées.
+- Banc de test rejouant des séquences de paquets.
+- Vérification sur les jeux cibles (HITMAN, GTA, Minecraft), avec et sans droits administrateur.
+
+Critère de sortie : tests 9.1 et 9.2 réussis en local ; compatibilité des jeux cibles documentée.
+
+### **8.3. Phase 2 — Liaison Wi-Fi et association**
+
+- Découverte mDNS et saisie manuelle d'une adresse IP.
+- Canal de contrôle TCP + TLS ; association par code QR ou code PIN ; liste des appareils autorisés.
+- Récepteur UDP limité aux interfaces du réseau local ; contrôle du numéro de séquence et de l'authentification ; délai de libération de 500 ms.
+- Module natif Kotlin : construction et envoi des paquets d'état à 125 Hz ; verrou Wi-Fi faible latence.
+- Écran mobile minimal avec quelques boutons fixes.
+- Première mesure de la latence de bout en bout.
+
+Critère de sortie : tests 9.4 réussis ; latence mesurée et comparée à l'objectif.
+
+### **8.4. Phase 3 — Interface mobile de contrôle**
+
+- `ControllerRenderer` : coordonnées normalisées, mode paysage.
+- Vue native de capture tactile superposée ; suivi indépendant de chaque contact (5 au minimum).
+- Comportements des touches : maintien, tap, bascule, combinaison.
+- Trackpad : déplacement relatif, sensibilité, accélération désactivable, défilement à deux doigts.
+- Boutons de souris : pression, maintien, double-clic, glisser-déposer combiné au trackpad.
+- Disposition codée en dur pour cette phase.
+
+Critère de sortie : session de jeu réelle de 30 minutes sans touche bloquée ; interface à 60 FPS.
+
+### **8.5. Phase 4 — Éditeur de disposition**
+
+- Ajout, déplacement, redimensionnement, duplication et suppression de composants ; magnétisme sur grille.
+- Panneau de propriétés : libellé, couleur, forme, transparence, comportement, touche ou bouton associé.
+- Séparation entre mode édition et mode jeu.
+
+Critère de sortie : tests 9.3 réussis, hors enregistrement et profils.
+
+### **8.6. Phase 5 — Profils et stockage**
+
+- Schéma SQLite (Device, Profile, Layout, Component, AppSettings) avec migrations versionnées.
+- Gestion des profils ; export et import au format JSON versionné, avec validation à l'import.
+- Écran des paramètres généraux.
+- Windows : icône de notification, liste des appareils associés, lancement automatique, option d'exécution en administrateur, fermeture propre.
+
+Critère de sortie : un profil exporté s'importe correctement sur un smartphone ayant une autre taille d'écran.
+
+### **8.7. Phase 6 — Optimisation, tests et diffusion**
+
+- Mesures de latence, de fluidité et de consommation sur appareils réels (section 9.5).
+- Tests de robustesse : coupure Wi-Fi, perte de paquets simulée, mise en veille du smartphone, passage en arrière-plan, mise en veille du PC.
+- Interface en français et en anglais, si retenu.
+- Installateur Windows (MSIX) et APK/AAB Android signés.
+- Guide d'installation et d'utilisation ; rapport de tests.
+
+Critère de sortie : ensemble des tests de la section 9 réussis ; publication du MVP 1.0.
+
+### **8.8. Risques principaux**
+
+| Risque                                             | Mesure                                                                 |
+| -------------------------------------------------- | ---------------------------------------------------------------------- |
+| Jeux ignorant les entrées injectées (anti-triche)  | Vérification en phase 1 ; récepteur matériel USB en évolution future   |
+| Jeux lancés avec des droits administrateur         | Option d'exécution en administrateur (phase 5)                         |
+| Latence liée à React Native                        | Capture tactile native dès la phase 2                                  |
+| Pics de latence Wi-Fi                              | Verrou Wi-Fi faible latence ; recommander le 5 GHz et un PC relié au routeur par câble |
+
+## **9. Tests et critères de validation**
+
+Le produit sera considéré comme fonctionnel lorsque les tests suivants seront concluants.
+
+### **9.1. Tests clavier**
+
+- Pression d'une touche.
+- Relâchement d'une touche.
+- Maintien d'une touche.
+- Pression simultanée de plusieurs touches.
+- Utilisation de combinaisons.
+
+### **9.2. Tests souris**
+
+- Déplacement du curseur.
+- Réglage de la sensibilité.
+- Clic gauche et droit.
+- Clic central.
+- Boutons supplémentaires.
+- Déplacement avec clic maintenu.
+- Défilement.
+
+### **9.3. Tests du contrôleur**
+
+- Ajout de composants.
+- Déplacement de composants.
+- Redimensionnement.
+- Modification de l'apparence.
+- Enregistrement et chargement.
+- Changement de profil.
+- Adaptation à différentes orientations.
+
+### **9.4. Tests de communication**
+
+- Connexion Wi-Fi.
+- Association et rejet d'un appareil non autorisé.
+- Perte de paquets simulée.
+- Mise en veille du smartphone et passage en arrière-plan.
+- Interruption volontaire.
+- Reconnexion.
+- Libération automatique des touches.
+- Libération automatique des boutons de souris.
+- Fonctionnement simultané du clavier et de la souris.
+
+### **9.5. Tests de performance**
+
+Les objectifs initiaux de performance seront :
+
+| Indicateur             | Objectif                                  |
+| ---------------------- | ----------------------------------------- |
+| Latence de bout en bout | Cible de 8 à 15 ms sur réseau local, sans pic supérieur à 30 ms |
+| Perte de paquets       | Aucune touche bloquée ni mouvement perdu avec 5 % de pertes |
+| Fluidité du contrôleur | 60 FPS visés                              |
+| Stabilité              | Pas de touches bloquées                   |
+| Multi-touch            | Au moins 5 contacts simultanés            |
+| Fonctionnement         | Sans Internet                             |
+| Consommation Windows   | Faible utilisation CPU et RAM             |
+
+Ces chiffres sont des objectifs de conception à mesurer sur les appareils réels, et non des performances garanties.
+
+## **10. Évolutions futures**
+
+Les fonctionnalités suivantes pourront être intégrées dans les versions ultérieures :
+
+- Joystick analogique virtuel.
+- D-pad personnalisable.
+- Contrôle par gyroscope.
+- Mode filaire USB (partage de connexion), réutilisant le protocole UDP, pour une latence de 1 à 3 ms.
+- Récepteur matériel USB (ESP32-S3 ou Raspberry Pi Pico) reconnu comme clavier et souris physiques, compatible avec les jeux protégés par un anti-triche et sans logiciel à installer sur Windows.
+- Mode clavier et souris Bluetooth direct (profil HID d'Android), sans logiciel compagnon, selon la prise en charge des fabricants.
+- Macros et séquences de touches.
+- Profils partageables entre utilisateurs.
+- Bibliothèque de configurations de jeux.
+- Personnalisation avancée des thèmes.
+- Contrôle multimédia de Windows.
+- Commandes de volume et de luminosité.
+- Support éventuel d'autres systèmes d'exploitation.
+
+## **11. Livrables attendus**
+
+Le projet devra produire :
+
+1. Le code source de l'application Android.
+2. Le code source du logiciel Windows.
+3. Le protocole de communication documenté.
+4. La structure de la base de données locale.
+5. Les fichiers de configuration des profils.
+6. Les exécutables et packages d'installation.
+7. La documentation technique.
+8. Un guide d'installation et d'utilisation.
+9. Un rapport de tests fonctionnels et techniques.
+
+## **12. Conclusion**
+
+GamePad est une solution logicielle destinée à transformer un smartphone Android en contrôleur sans fil personnalisable pour les jeux PC.
+
+Le système repose sur une architecture client-compagnon, sans dépendance à un serveur distant. Il permet de reproduire les principales fonctionnalités d'un clavier et d'une souris tout en donnant à l'utilisateur une liberté totale dans l'organisation de ses commandes.
+
+La priorité du développement sera de garantir la fiabilité des entrées clavier et souris, la fluidité des interactions et la stabilité de la communication entre les deux appareils.
+
+**Périmètre de référence :** ce document constitue la base fonctionnelle et technique du MVP. Les performances mesurées et la compatibilité avec les jeux devront être confirmées pendant le prototypage.

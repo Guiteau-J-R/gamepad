@@ -1,0 +1,29 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.gamepad.nativeinputengine'
+version = '0.1.0'
+
+android {
+  namespace "com.gamepad.nativeinputengine"
+  defaultConfig {
+    versionCode 1
+    versionName "0.1.0"
+  }
+  lintOptions {
+    abortOnError false
+  }
+  testOptions {
+    unitTests.all {
+      // Shared protocol test vectors (repo root /protocol).
+      systemProperty 'gamepad.testVectors', file('../../../../protocol/test-vectors.json').absolutePath
+    }
+  }
+}
+
+dependencies {
+  testImplementation 'junit:junit:4.13.2'
+  testImplementation 'org.json:json:20240303'
+}

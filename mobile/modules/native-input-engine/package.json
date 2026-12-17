@@ -1,0 +1,7 @@
+{
+  "name": "native-input-engine",
+  "version": "0.1.0",
+  "description": "GamePad: native touch capture and UDP state packets (Android)",
+  "main": "index.ts",
+  "private": true
+}

@@ -1,0 +1,617 @@
+{
+  "protocol": 1,
+  "keys": [
+    {
+      "code": "Escape",
+      "index": 1,
+      "group": "special",
+      "label": "Esc"
+    },
+    {
+      "code": "Digit1",
+      "index": 2,
+      "group": "digit",
+      "label": "1"
+    },
+    {
+      "code": "Digit2",
+      "index": 3,
+      "group": "digit",
+      "label": "2"
+    },
+    {
+      "code": "Digit3",
+      "index": 4,
+      "group": "digit",
+      "label": "3"
+    },
+    {
+      "code": "Digit4",
+      "index": 5,
+      "group": "digit",
+      "label": "4"
+    },
+    {
+      "code": "Digit5",
+      "index": 6,
+      "group": "digit",
+      "label": "5"
+    },
+    {
+      "code": "Digit6",
+      "index": 7,
+      "group": "digit",
+      "label": "6"
+    },
+    {
+      "code": "Digit7",
+      "index": 8,
+      "group": "digit",
+      "label": "7"
+    },
+    {
+      "code": "Digit8",
+      "index": 9,
+      "group": "digit",
+      "label": "8"
+    },
+    {
+      "code": "Digit9",
+      "index": 10,
+      "group": "digit",
+      "label": "9"
+    },
+    {
+      "code": "Digit0",
+      "index": 11,
+      "group": "digit",
+      "label": "0"
+    },
+    {
+      "code": "Minus",
+      "index": 12,
+      "group": "symbol",
+      "label": "-"
+    },
+    {
+      "code": "Equal",
+      "index": 13,
+      "group": "symbol",
+      "label": "="
+    },
+    {
+      "code": "Backspace",
+      "index": 14,
+      "group": "special",
+      "label": "Backspace"
+    },
+    {
+      "code": "Tab",
+      "index": 15,
+      "group": "special",
+      "label": "Tab"
+    },
+    {
+      "code": "KeyQ",
+      "index": 16,
+      "group": "letter",
+      "label": "Q"
+    },
+    {
+      "code": "KeyW",
+      "index": 17,
+      "group": "letter",
+      "label": "W"
+    },
+    {
+      "code": "KeyE",
+      "index": 18,
+      "group": "letter",
+      "label": "E"
+    },
+    {
+      "code": "KeyR",
+      "index": 19,
+      "group": "letter",
+      "label": "R"
+    },
+    {
+      "code": "KeyT",
+      "index": 20,
+      "group": "letter",
+      "label": "T"
+    },
+    {
+      "code": "KeyY",
+      "index": 21,
+      "group": "letter",
+      "label": "Y"
+    },
+    {
+      "code": "KeyU",
+      "index": 22,
+      "group": "letter",
+      "label": "U"
+    },
+    {
+      "code": "KeyI",
+      "index": 23,
+      "group": "letter",
+      "label": "I"
+    },
+    {
+      "code": "KeyO",
+      "index": 24,
+      "group": "letter",
+      "label": "O"
+    },
+    {
+      "code": "KeyP",
+      "index": 25,
+      "group": "letter",
+      "label": "P"
+    },
+    {
+      "code": "BracketLeft",
+      "index": 26,
+      "group": "symbol",
+      "label": "["
+    },
+    {
+      "code": "BracketRight",
+      "index": 27,
+      "group": "symbol",
+      "label": "]"
+    },
+    {
+      "code": "Enter",
+      "index": 28,
+      "group": "special",
+      "label": "Enter"
+    },
+    {
+      "code": "ControlLeft",
+      "index": 29,
+      "group": "modifier",
+      "label": "Ctrl"
+    },
+    {
+      "code": "KeyA",
+      "index": 30,
+      "group": "letter",
+      "label": "A"
+    },
+    {
+      "code": "KeyS",
+      "index": 31,
+      "group": "letter",
+      "label": "S"
+    },
+    {
+      "code": "KeyD",
+      "index": 32,
+      "group": "letter",
+      "label": "D"
+    },
+    {
+      "code": "KeyF",
+      "index": 33,
+      "group": "letter",
+      "label": "F"
+    },
+    {
+      "code": "KeyG",
+      "index": 34,
+      "group": "letter",
+      "label": "G"
+    },
+    {
+      "code": "KeyH",
+      "index": 35,
+      "group": "letter",
+      "label": "H"
+    },
+    {
+      "code": "KeyJ",
+      "index": 36,
+      "group": "letter",
+      "label": "J"
+    },
+    {
+      "code": "KeyK",
+      "index": 37,
+      "group": "letter",
+      "label": "K"
+    },
+    {
+      "code": "KeyL",
+      "index": 38,
+      "group": "letter",
+      "label": "L"
+    },
+    {
+      "code": "Semicolon",
+      "index": 39,
+      "group": "symbol",
+      "label": ";"
+    },
+    {
+      "code": "Quote",
+      "index": 40,
+      "group": "symbol",
+      "label": "'"
+    },
+    {
+      "code": "Backquote",
+      "index": 41,
+      "group": "symbol",
+      "label": "`"
+    },
+    {
+      "code": "ShiftLeft",
+      "index": 42,
+      "group": "modifier",
+      "label": "Shift"
+    },
+    {
+      "code": "Backslash",
+      "index": 43,
+      "group": "symbol",
+      "label": "\\"
+    },
+    {
+      "code": "KeyZ",
+      "index": 44,
+      "group": "letter",
+      "label": "Z"
+    },
+    {
+      "code": "KeyX",
+      "index": 45,
+      "group": "letter",
+      "label": "X"
+    },
+    {
+      "code": "KeyC",
+      "index": 46,
+      "group": "letter",
+      "label": "C"
+    },
+    {
+      "code": "KeyV",
+      "index": 47,
+      "group": "letter",
+      "label": "V"
+    },
+    {
+      "code": "KeyB",
+      "index": 48,
+      "group": "letter",
+      "label": "B"
+    },
+    {
+      "code": "KeyN",
+      "index": 49,
+      "group": "letter",
+      "label": "N"
+    },
+    {
+      "code": "KeyM",
+      "index": 50,
+      "group": "letter",
+      "label": "M"
+    },
+    {
+      "code": "Comma",
+      "index": 51,
+      "group": "symbol",
+      "label": ","
+    },
+    {
+      "code": "Period",
+      "index": 52,
+      "group": "symbol",
+      "label": "."
+    },
+    {
+      "code": "Slash",
+      "index": 53,
+      "group": "symbol",
+      "label": "/"
+    },
+    {
+      "code": "ShiftRight",
+      "index": 54,
+      "group": "modifier",
+      "label": "Right Shift"
+    },
+    {
+      "code": "NumpadMultiply",
+      "index": 55,
+      "group": "numpad",
+      "label": "Num *"
+    },
+    {
+      "code": "AltLeft",
+      "index": 56,
+      "group": "modifier",
+      "label": "Alt"
+    },
+    {
+      "code": "Space",
+      "index": 57,
+      "group": "special",
+      "label": "Space"
+    },
+    {
+      "code": "CapsLock",
+      "index": 58,
+      "group": "special",
+      "label": "Caps Lock"
+    },
+    {
+      "code": "F1",
+      "index": 59,
+      "group": "function",
+      "label": "F1"
+    },
+    {
+      "code": "F2",
+      "index": 60,
+      "group": "function",
+      "label": "F2"
+    },
+    {
+      "code": "F3",
+      "index": 61,
+      "group": "function",
+      "label": "F3"
+    },
+    {
+      "code": "F4",
+      "index": 62,
+      "group": "function",
+      "label": "F4"
+    },
+    {
+      "code": "F5",
+      "index": 63,
+      "group": "function",
+      "label": "F5"
+    },
+    {
+      "code": "F6",
+      "index": 64,
+      "group": "function",
+      "label": "F6"
+    },
+    {
+      "code": "F7",
+      "index": 65,
+      "group": "function",
+      "label": "F7"
+    },
+    {
+      "code": "F8",
+      "index": 66,
+      "group": "function",
+      "label": "F8"
+    },
+    {
+      "code": "F9",
+      "index": 67,
+      "group": "function",
+      "label": "F9"
+    },
+    {
+      "code": "F10",
+      "index": 68,
+      "group": "function",
+      "label": "F10"
+    },
+    {
+      "code": "NumLock",
+      "index": 69,
+      "group": "numpad",
+      "label": "Num Lock"
+    },
+    {
+      "code": "ScrollLock",
+      "index": 70,
+      "group": "navigation",
+      "label": "Scroll Lock"
+    },
+    {
+      "code": "Numpad7",
+      "index": 71,
+      "group": "numpad",
+      "label": "Num 7"
+    },
+    {
+      "code": "Numpad8",
+      "index": 72,
+      "group": "numpad",
+      "label": "Num 8"
+    },
+    {
+      "code": "Numpad9",
+      "index": 73,
+      "group": "numpad",
+      "label": "Num 9"
+    },
+    {
+      "code": "NumpadSubtract",
+      "index": 74,
+      "group": "numpad",
+      "label": "Num -"
+    },
+    {
+      "code": "Numpad4",
+      "index": 75,
+      "group": "numpad",
+      "label": "Num 4"
+    },
+    {
+      "code": "Numpad5",
+      "index": 76,
+      "group": "numpad",
+      "label": "Num 5"
+    },
+    {
+      "code": "Numpad6",
+      "index": 77,
+      "group": "numpad",
+      "label": "Num 6"
+    },
+    {
+      "code": "NumpadAdd",
+      "index": 78,
+      "group": "numpad",
+      "label": "Num +"
+    },
+    {
+      "code": "Numpad1",
+      "index": 79,
+      "group": "numpad",
+      "label": "Num 1"
+    },
+    {
+      "code": "Numpad2",
+      "index": 80,
+      "group": "numpad",
+      "label": "Num 2"
+    },
+    {
+      "code": "Numpad3",
+      "index": 81,
+      "group": "numpad",
+      "label": "Num 3"
+    },
+    {
+      "code": "Numpad0",
+      "index": 82,
+      "group": "numpad",
+      "label": "Num 0"
+    },
+    {
+      "code": "NumpadDecimal",
+      "index": 83,
+      "group": "numpad",
+      "label": "Num ."
+    },
+    {
+      "code": "F11",
+      "index": 87,
+      "group": "function",
+      "label": "F11"
+    },
+    {
+      "code": "F12",
+      "index": 88,
+      "group": "function",
+      "label": "F12"
+    },
+    {
+      "code": "NumpadEnter",
+      "index": 156,
+      "group": "numpad",
+      "label": "Num Enter"
+    },
+    {
+      "code": "ControlRight",
+      "index": 157,
+      "group": "modifier",
+      "label": "Right Ctrl"
+    },
+    {
+      "code": "NumpadDivide",
+      "index": 181,
+      "group": "numpad",
+      "label": "Num /"
+    },
+    {
+      "code": "AltRight",
+      "index": 184,
+      "group": "modifier",
+      "label": "Right Alt"
+    },
+    {
+      "code": "Home",
+      "index": 199,
+      "group": "navigation",
+      "label": "Home"
+    },
+    {
+      "code": "ArrowUp",
+      "index": 200,
+      "group": "arrow",
+      "label": "↑"
+    },
+    {
+      "code": "PageUp",
+      "index": 201,
+      "group": "navigation",
+      "label": "Page Up"
+    },
+    {
+      "code": "ArrowLeft",
+      "index": 203,
+      "group": "arrow",
+      "label": "←"
+    },
+    {
+      "code": "ArrowRight",
+      "index": 205,
+      "group": "arrow",
+      "label": "→"
+    },
+    {
+      "code": "End",
+      "index": 207,
+      "group": "navigation",
+      "label": "End"
+    },
+    {
+      "code": "ArrowDown",
+      "index": 208,
+      "group": "arrow",
+      "label": "↓"
+    },
+    {
+      "code": "PageDown",
+      "index": 209,
+      "group": "navigation",
+      "label": "Page Down"
+    },
+    {
+      "code": "Insert",
+      "index": 210,
+      "group": "navigation",
+      "label": "Insert"
+    },
+    {
+      "code": "Delete",
+      "index": 211,
+      "group": "navigation",
+      "label": "Delete"
+    },
+    {
+      "code": "MetaLeft",
+      "index": 219,
+      "group": "modifier",
+      "label": "Win"
+    },
+    {
+      "code": "MetaRight",
+      "index": 220,
+      "group": "modifier",
+      "label": "Right Win"
+    },
+    {
+      "code": "ContextMenu",
+      "index": 221,
+      "group": "navigation",
+      "label": "Menu"
+    }
+  ]
+}
