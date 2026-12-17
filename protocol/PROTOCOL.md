@@ -93,7 +93,10 @@ Bitmap bit order: key index *i* is bit `i & 7` of byte `keys[i >> 3]`.
    the active one, a non-private source address, or a failed tag.
 2. STATE: drop packets whose `seq` is **not greater** than the last accepted `seq` (reordering, duplicates).
 3. Key and button changes: `pressed = new & ~old`, `released = old & ~new`. Inject movement first, then
-   releases, then presses, in one `SendInput` call.
+   releases, then presses, in one `SendInput` call. Modifiers (Ctrl, Shift, Alt, AltGr, Windows:
+   indices `0x1D 0x9D 0x2A 0x36 0x38 0xB8 0xDB 0xDC`) are pressed before the other keys and released
+   after them, so a combination sent in one packet (e.g. Shift+A) arrives in the right order.
+   Otherwise keys go in ascending index order.
 4. Movement: `dx = new.move_x − old.move_x` with wrapping i32 subtraction; same for the other counters.
    A lost packet therefore loses no movement: the next one carries the difference.
 5. The first accepted STATE of a session (or after a timeout) is the baseline: its counters produce no movement.

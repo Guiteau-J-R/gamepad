@@ -10,6 +10,7 @@ export const colors = {
   accent: '#4f8cff',
   danger: '#ff6b6b',
   ok: '#3ecf8e',
+  pad: '#161b22',
 };
 
 export function Button(props: {

@@ -1,106 +1,124 @@
+import { useKeepAwake } from 'expo-keep-awake';
 import { router } from 'expo-router';
-import { useEffect } from 'react';
-import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import * as ScreenOrientation from 'expo-screen-orientation';
+import { StatusBar } from 'expo-status-bar';
+import { useEffect, useMemo, useState } from 'react';
+import { LayoutChangeEvent, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { TouchKey } from '../components/TouchKey';
-import { Trackpad } from '../components/Trackpad';
-import { Button, colors, Muted } from '../components/ui';
-import { keyByCode } from '../protocol/keys';
-import { Buttons, engine } from '../state/engine';
+import { ControllerSurface } from '../../modules/native-input-engine';
+import { ControllerRenderer } from '../components/ControllerRenderer';
+import { colors } from '../components/ui';
+import { compileLayout } from '../layout/compile';
+import { BUILTIN_LAYOUTS } from '../layout/defaults';
+import type { Orientation } from '../layout/types';
+import { engine } from '../state/engine';
 import { usePcs } from '../state/PcProvider';
 
-const KEY_ROWS = [
-  ['KeyQ', 'KeyW', 'KeyE'],
-  ['KeyA', 'KeyS', 'KeyD'],
-  ['ShiftLeft', 'ControlLeft', 'Space'],
-  ['Escape', 'Tab', 'Enter'],
-];
+const LOCKS: Record<Orientation, ScreenOrientation.OrientationLock> = {
+  landscape: ScreenOrientation.OrientationLock.LANDSCAPE,
+  portrait: ScreenOrientation.OrientationLock.PORTRAIT_UP,
+};
 
-/** Phase 2 test pad: fixed keys, mouse buttons and a trackpad, to check the link end to end. */
+/** Play mode: the layout fills the screen, locked to its orientation; touches go through native code. */
 export default function Pad() {
-  const { connection, latency, disconnect, paired } = usePcs();
-  const { width, height } = useWindowDimensions();
+  useKeepAwake();
+  const { connection, latency, disconnect } = usePcs();
+  const [layoutIndex, setLayoutIndex] = useState(0);
+  const [size, setSize] = useState({ width: 0, height: 0 });
+  const [active, setActive] = useState<ReadonlySet<string>>(new Set());
+
+  const layout = BUILTIN_LAYOUTS[layoutIndex];
+  const compiled = useMemo(() => compileLayout(layout), [layout]);
+  const labels = connection.status === 'connected' ? connection.labels : {};
 
   useEffect(() => {
     if (connection.status !== 'connected' && connection.status !== 'connecting' && router.canGoBack()) router.back();
   }, [connection.status]);
 
-  // Leaving the screen ends the session, so no key can stay held on the PC.
-  useEffect(() => () => engine?.disconnect(), []);
+  useEffect(() => {
+    ScreenOrientation.lockAsync(LOCKS[layout.orientation]).catch(() => {});
+  }, [layout.orientation]);
 
-  const labels = connection.status === 'connected' ? connection.labels : {};
-  const pcName = connection.status === 'connected' ? paired.find((p) => p.pcId === connection.pcId)?.pcName : undefined;
-
-  const key = (code: string) => {
-    const k = keyByCode(code);
-    if (!k) return null;
-    return (
-      <TouchKey
-        key={code}
-        label={labels[String(k.index)] ?? k.label}
-        onChange={(down) => engine?.setKey(k.index, down)}
-        style={styles.key}
-      />
-    );
-  };
-  const mouse = (label: string, bit: number) => (
-    <TouchKey key={label} label={label} onChange={(down) => engine?.setButton(bit, down)} style={styles.key} />
+  // Leaving play mode ends the session (no key can stay held on the PC) and frees the orientation.
+  useEffect(
+    () => () => {
+      engine?.disconnect();
+      ScreenOrientation.unlockAsync().catch(() => {});
+    },
+    [],
   );
 
-  return (
-    <SafeAreaView style={styles.page}>
-      <View style={styles.header}>
-        <View style={styles.flex}>
-          <Text style={styles.title}>{pcName ?? 'Connected'}</Text>
-          <Muted>
-            {latency && latency.received > 0
-              ? `RTT ${latency.averageMs.toFixed(1)} ms · p95 ${latency.p95Ms.toFixed(1)} ms · ${latency.received}/${latency.sent} pings`
-              : 'Measuring latency…'}
-          </Muted>
-        </View>
-        <Button title="Disconnect" kind="danger" onPress={disconnect} />
-      </View>
+  const onLayout = (e: LayoutChangeEvent) => {
+    const { width, height } = e.nativeEvent.layout;
+    setSize({ width, height });
+  };
 
-      <View style={[styles.body, width > height && styles.bodyLandscape]}>
-        <View style={styles.side}>
-          {KEY_ROWS.map((row) => (
-            <View key={row.join()} style={styles.row}>
-              {row.map(key)}
-            </View>
-          ))}
-        </View>
-        <View style={styles.side}>
-          <Trackpad
-            style={styles.trackpad}
-            sensitivity={1.5}
-            onMove={(dx, dy) => engine?.move(dx, dy)}
-            onScroll={(v) => engine?.scroll(v, 0)}
+  const rtt =
+    latency && latency.received > 0 ? `${latency.averageMs.toFixed(1)} ms · p95 ${latency.p95Ms.toFixed(1)}` : '…';
+  const rttColor = !latency || latency.received === 0 ? colors.muted : latency.p95Ms > 30 ? colors.danger : colors.ok;
+
+  return (
+    <SafeAreaView style={styles.page} edges={['left', 'right', 'bottom']}>
+      <StatusBar hidden />
+      <View style={styles.bar}>
+        <Text style={[styles.barText, { color: rttColor }]}>RTT {rtt}</Text>
+        <View style={styles.barActions}>
+          <BarButton
+            title={layout.name}
+            onPress={() => setLayoutIndex((i) => (i + 1) % BUILTIN_LAYOUTS.length)}
           />
-          <View style={styles.row}>
-            {mouse('Left', Buttons.left)}
-            {mouse('Middle', Buttons.middle)}
-            {mouse('Right', Buttons.right)}
-          </View>
-          <View style={styles.row}>
-            {mouse('Btn 4', Buttons.x1)}
-            {mouse('Btn 5', Buttons.x2)}
-          </View>
+          <BarButton title="Disconnect" danger onPress={disconnect} />
         </View>
+      </View>
+      <View style={styles.surface} onLayout={onLayout}>
+        {size.width > 0 && (
+          <ControllerRenderer layout={layout} width={size.width} height={size.height} active={active} pcLabels={labels} />
+        )}
+        {ControllerSurface && (
+          <ControllerSurface
+            style={StyleSheet.absoluteFill}
+            layout={compiled}
+            onActiveChange={(e) => setActive(new Set(e.nativeEvent.ids))}
+          />
+        )}
       </View>
     </SafeAreaView>
   );
 }
 
+function BarButton(props: { title: string; onPress: () => void; danger?: boolean }) {
+  return (
+    <Pressable
+      onPress={props.onPress}
+      hitSlop={6}
+      style={({ pressed }) => [styles.barButton, props.danger && styles.barDanger, pressed && styles.pressed]}>
+      <Text style={[styles.barButtonText, props.danger && { color: colors.danger }]}>{props.title}</Text>
+    </Pressable>
+  );
+}
+
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.bg },
-  header: { flexDirection: 'row', alignItems: 'center', padding: 12, gap: 12 },
-  title: { color: colors.text, fontSize: 17, fontWeight: '700' },
-  flex: { flex: 1 },
-  body: { flex: 1, padding: 12, gap: 12 },
-  bodyLandscape: { flexDirection: 'row' },
-  side: { flex: 1, gap: 10, justifyContent: 'center' },
-  row: { flexDirection: 'row', gap: 10 },
-  key: { flex: 1 },
-  trackpad: { flex: 1, minHeight: 140 },
+  bar: {
+    height: 34,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 10,
+  },
+  barText: { fontSize: 12, fontVariant: ['tabular-nums'] },
+  barActions: { flexDirection: 'row', gap: 8 },
+  barButton: {
+    paddingHorizontal: 10,
+    height: 26,
+    borderRadius: 13,
+    borderWidth: 1,
+    borderColor: colors.border,
+    justifyContent: 'center',
+  },
+  barDanger: { borderColor: colors.danger },
+  barButtonText: { color: colors.text, fontSize: 12, fontWeight: '600' },
+  pressed: { opacity: 0.6 },
+  surface: { flex: 1, margin: 6 },
 });

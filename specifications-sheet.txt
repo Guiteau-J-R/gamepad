@@ -597,6 +597,8 @@ Critère de sortie : tests 9.4 réussis ; latence mesurée et comparée à l'obj
 
 Critère de sortie : session de jeu réelle de 30 minutes sans touche bloquée ; interface à 60 FPS.
 
+État (2026-12-16) : développement terminé et validé sur émulateur, multi-touch compris. La capture tactile est native (Kotlin) et appelle directement le moteur d'envoi ; JavaScript ne reçoit que les changements d'état pour l'affichage. Deux dispositions intégrées : « Shooter » (paysage) et « Desktop » (portrait). Une combinaison est une touche associée à plusieurs codes ; le PC presse les modificateurs (Ctrl, Shift, Alt, Windows) en premier et les relâche en dernier. Les touches sont relâchées à la perte du focus (volet de notifications, appel, écran éteint). Restent à faire sur smartphone réel : la session de 30 minutes et la mesure des 60 FPS (`docs/deferred-tests.md`).
+
 ### **8.5. Phase 4 — Éditeur de disposition**
 
 - Création d'une disposition avec choix de l'orientation (paysage ou portrait) ; changement ultérieur possible.

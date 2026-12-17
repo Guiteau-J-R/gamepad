@@ -5,9 +5,6 @@ export const engine = NativeInputEngine;
 
 export const DEFAULT_PORT = 47800;
 
-/** Mouse button bits of the protocol (PROTOCOL.md §2.2). */
-export const Buttons = { left: 1, right: 2, middle: 4, x1: 8, x2: 16 } as const;
-
 const messages: Record<string, string> = {
   pairing_invalid: 'Wrong pairing code. Open pairing on the PC again to get a new code.',
   pairing_closed: 'Pairing is not open on the PC. Press "p" in the companion to get a code.',

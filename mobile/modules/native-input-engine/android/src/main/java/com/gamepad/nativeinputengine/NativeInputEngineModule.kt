@@ -5,11 +5,13 @@ import android.net.wifi.WifiManager
 import android.os.Build
 import android.os.Process
 import android.provider.Settings
+import com.gamepad.nativeinputengine.engine.EngineRegistry
 import com.gamepad.nativeinputengine.engine.InputEngine
 import com.gamepad.nativeinputengine.net.ControlClient
 import com.gamepad.nativeinputengine.net.ControlException
 import com.gamepad.nativeinputengine.net.Discovery
 import com.gamepad.nativeinputengine.protocol.ProtocolV1
+import com.gamepad.nativeinputengine.touch.ControllerSurfaceView
 import expo.modules.kotlin.exception.CodedException
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
@@ -19,7 +21,7 @@ import java.util.UUID
 /**
  * JS bridge of the native input engine (spec §4.4). Networking runs entirely in native code:
  * discovery, the TLS control channel, and the UDP engine. JS configures it and sends input calls;
- * in Phase 3 a native touch view will call the engine directly.
+ * in play mode the native [ControllerSurfaceView] calls the engine directly.
  */
 class NativeInputEngineModule : Module() {
   private var discovery: Discovery? = null
@@ -106,6 +108,7 @@ class NativeInputEngineModule : Module() {
             onConnectionLost(reason)
           }, "gamepad-control")
           connection = Connection(client, engine, monitor)
+          EngineRegistry.engine = engine
           monitor.start()
           sendEvent("onConnectionState", mapOf("state" to "connected"))
           mapOf(
@@ -126,6 +129,12 @@ class NativeInputEngineModule : Module() {
     Function("setButton") { bit: Int, down: Boolean -> connection?.engine?.setButton(bit, down) }
     Function("move") { dx: Int, dy: Int -> connection?.engine?.move(dx, dy) }
     Function("scroll") { v: Int, h: Int -> connection?.engine?.scroll(v, h) }
+
+    /** Play-mode touch surface; `layout` is the compiled layout JSON (see ControllerLayout). */
+    View(ControllerSurfaceView::class) {
+      Events("onActiveChange")
+      Prop("layout") { view: ControllerSurfaceView, layout: String -> view.setLayout(layout) }
+    }
 
     OnDestroy {
       disconnect("destroyed")
@@ -150,6 +159,7 @@ class NativeInputEngineModule : Module() {
   private fun disconnect(reason: String) {
     val c = connection ?: return
     connection = null
+    EngineRegistry.engine = null
     c.engine.stop()
     c.client.bye()
     c.client.close()
@@ -162,6 +172,7 @@ class NativeInputEngineModule : Module() {
     val c = connection ?: return
     if (Thread.currentThread() !== c.monitor) return
     connection = null
+    EngineRegistry.engine = null
     c.engine.stop()
     c.client.close()
     releaseWifiLock()

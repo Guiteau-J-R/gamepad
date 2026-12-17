@@ -70,8 +70,10 @@ paths are enabled (`LongPathsEnabled` = 1), and add `cmake.dir=<sdk>/cmake/3.31.
 2. Install the app on the phone (`npm run android`), on the same Wi-Fi network as the PC.
 3. Press `p` in the host to show a QR code and an 8-character code. In the app, tap
    **Scan QR code**, or **Enter address and code** (the host prints its LAN addresses).
-4. Tap **Connect**. The test pad has WASD-style keys, mouse buttons and a trackpad
-   (two fingers scroll), and shows the round-trip time measured with ping packets.
+4. Tap **Connect**. Play mode opens with the built-in **Shooter** layout (landscape); the button at
+   the top switches to **Desktop** (portrait). The screen locks to the layout's orientation and
+   stays on. One finger on the trackpad moves the pointer, two fingers scroll; hold **Left** while
+   moving for drag and drop. The top bar shows the round-trip time measured with ping packets.
 
 From the Android emulator, the PC is `10.0.2.2` (manual pairing; the emulator does not see mDNS).
 Games running as administrator only receive input from an elevated companion.
