@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>GamePad.Replay</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\GamePad.Core\GamePad.Core.csproj" />
+    <ProjectReference Include="..\..\src\GamePad.Input\GamePad.Input.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\..\protocol\keys.json" Link="keys.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="scripts\*.gpr" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

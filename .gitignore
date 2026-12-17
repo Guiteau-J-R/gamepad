@@ -15,3 +15,6 @@ Thumbs.db
 # Gradle output of local Expo modules
 mobile/modules/*/android/build/
 mobile/modules/*/android/.gradle/
+
+# WPF temporary project files
+*_wpftmp.csproj

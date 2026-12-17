@@ -8,4 +8,7 @@
   <Folder Name="/tests/">
     <Project Path="tests/GamePad.Tests/GamePad.Tests.csproj" />
   </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/GamePad.Replay/GamePad.Replay.csproj" />
+  </Folder>
 </Solution>

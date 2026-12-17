@@ -1,0 +1,32 @@
+# Stuck-key protection. Safe to run in Notepad: it only uses W and the arrow keys.
+# Expected in --dry-run output:
+#  - lost packets while W is held change nothing;
+#  - after 500 ms of silence the PC releases W; when packets resume, W is pressed again;
+#  - a 40 ms tap survives one lost packet.
+
+echo Focus an empty Notepad window now (3 s)...
+wait 3000
+
+echo Hold W with 3 lost packets
+down KeyW
+wait 100
+lose 3
+wait 200
+
+echo Phone goes silent for 800 ms while W is held
+silence 800
+echo Phone is back
+wait 200
+up KeyW
+
+echo Tap with one lost packet right after the press
+lose 1
+tap ArrowLeft 40
+wait 100
+
+echo Phone releases everything
+down KeyW
+down ArrowRight
+wait 100
+release
+echo Done.

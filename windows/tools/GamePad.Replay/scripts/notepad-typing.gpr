@@ -1,0 +1,20 @@
+# Basic keyboard check. Open Notepad (an empty document), run this script, and click into Notepad
+# during the countdown. Expected text: "hello gamepad", new line, "Shift Works 123", then the caret
+# moves left 3 characters.
+# Note: keys are sent by physical position (US QWERTY). On an AZERTY keyboard the letters differ.
+
+echo Focus an empty Notepad window now (3 s)...
+wait 3000
+
+type "hello gamepad"
+tap Enter
+down ShiftLeft
+type "s"
+up ShiftLeft
+type "hift "
+type "Works 123"
+wait 200
+tap ArrowLeft
+tap ArrowLeft
+tap ArrowLeft
+echo Done.

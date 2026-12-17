@@ -11,6 +11,8 @@ The functional and technical spec (French) is [`specifications-sheet.txt`](speci
 | --- | --- |
 | [`protocol/`](protocol/) | Shared protocol v1: [spec](protocol/PROTOCOL.md), key table (`keys.json`), byte-exact test vectors, generators |
 | [`windows/`](windows/) | Windows companion, C# / .NET 10 (`GamePad.App` WPF, `Core`, `Communication`, `Input`, `Tests`) |
+| [`windows/tools/GamePad.Replay/`](windows/tools/GamePad.Replay/) | Console tool that replays scripted phone input through the input engine |
+| [`docs/`](docs/) | Working notes, e.g. the [Phase 1 game compatibility checklist](docs/phase-1-game-compatibility.md) |
 | [`mobile/`](mobile/) | Android app, React Native + TypeScript (Expo development build) |
 | [`mobile/modules/native-input-engine/`](mobile/modules/native-input-engine/) | Kotlin module: touch capture and UDP state packets in play mode |
 
@@ -34,6 +36,12 @@ npm install
 npm run typecheck && npm run lint && npm test
 npm run android            # build and install the development build on a device/emulator
 npm start                  # Metro dev server for the development build
+
+# Replay a script of phone input through the Windows input engine
+dotnet run --project windows/tools/GamePad.Replay -- robustness.gpr --dry-run   # print only
+dotnet run --project windows/tools/GamePad.Replay -- notepad-typing.gpr         # real input
+# End-to-end SendInput test (injects F24 and a 1-pixel mouse move) — PowerShell
+$env:GAMEPAD_DESKTOP_TESTS=1; dotnet test windows/GamePad.slnx --filter SendInputDesktopTests
 
 # Kotlin unit tests (after `npm run prebuild`)
 cd mobile/android && ./gradlew :native-input-engine:testDebugUnitTest

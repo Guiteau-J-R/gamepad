@@ -1,0 +1,48 @@
+# Typical game controls. Run it in a game (or a 3D app) to check movement, aiming and buttons.
+# Hold W while turning, sprint with Shift+W, click and drag, scroll, side buttons.
+
+echo Focus the game window now (5 s)...
+wait 5000
+
+echo Walk forward 2 s while turning right
+down KeyW
+move 600 0 2000
+up KeyW
+
+echo Sprint (Shift + W) 1.5 s
+down ShiftLeft
+down KeyW
+wait 1500
+up KeyW
+up ShiftLeft
+
+echo Strafe left and right
+tap KeyA 400
+tap KeyD 400
+
+echo Jump, crouch, interact
+tap Space
+wait 300
+tap ControlLeft 300
+tap KeyE
+
+echo Hold left click while moving the mouse (drag / aim while firing)
+down Mouse1
+move -300 100 1000
+up Mouse1
+
+echo Right click, middle click
+tap Mouse2
+wait 200
+tap Mouse3
+
+echo Scroll up 3, down 3
+scroll 3
+wait 300
+scroll -3
+
+echo Side buttons 4 and 5
+tap Mouse4
+wait 300
+tap Mouse5
+echo Done.

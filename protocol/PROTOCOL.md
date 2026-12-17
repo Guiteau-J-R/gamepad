@@ -103,6 +103,11 @@ many games read raw keyboard input.
 The list of keys offered by the app, with names and groups, is in [`keys.json`](keys.json). Names follow
 the W3C `KeyboardEvent.code` values. `Pause` (E1 prefix) is not supported.
 
+Key indices are **physical positions**, not characters: `KeyW` is the key above `KeyS`, which is
+labelled "Z" on an AZERTY keyboard. The `label` values in `keys.json` are US QWERTY. So that the phone
+can show the user's real key caps, the PC will send the label of each key index for its active layout
+over the control channel (`keyboard_layout` message, *TBD-P2*).
+
 ## 4. Control channel
 
 JSON objects, one per line (UTF-8, `\n`-terminated), over TLS 1.3. Every message has a `type` field.
