@@ -4,7 +4,9 @@
 
 **Document de spécifications**
 
-Version 1.1 — 2026-12-16
+Version 1.2 — 2026-12-16
+
+**Modifications par rapport à la version 1.1 :** choix de l'orientation (paysage ou portrait) à la création d'une disposition ; phase 2 terminée, avec la liste des tests sur appareil réel reportés en phase 6.
 
 **Modifications par rapport à la version 1.0 :** abandon de la connexion Bluetooth ; remplacement de WebSocket par un protocole UDP par état ; capture tactile native (Kotlin) en mode jeu ; verrou Wi-Fi faible latence ; option d'exécution en administrateur ; plan de réalisation détaillé.
 
@@ -107,7 +109,9 @@ L'utilisateur pourra :
 - Dupliquer un composant.
 - Enregistrer la configuration.
 
-L'espace de travail devra s'adapter aux différentes tailles d'écran et prendre en charge le mode paysage.
+L'espace de travail devra s'adapter aux différentes tailles d'écran.
+
+À la création d'une disposition, l'utilisateur choisira son orientation d'affichage : paysage ou portrait. L'orientation est enregistrée avec la disposition et reste modifiable ensuite ; l'éditeur et le mode jeu affichent la disposition dans cette orientation, verrouillée, quelle que soit la position du téléphone.
 
 Les positions seront enregistrées sous forme de coordonnées normalisées afin de préserver les dispositions sur différents appareils.
 
@@ -445,7 +449,9 @@ Chaque composant devra contenir :
 - Paramètres spécifiques.
 - Comportement.
 
-Les positions et dimensions seront exprimées en valeurs normalisées entre 0 et 1.
+Les positions et dimensions seront exprimées en valeurs normalisées entre 0 et 1, relatives à la zone de la disposition dans son orientation.
+
+Chaque disposition (Layout) contiendra au minimum : identifiant, nom, orientation (`landscape` ou `portrait`) et liste de composants.
 
 ### **5.3. Gestion des profils**
 
@@ -578,9 +584,11 @@ Critère de sortie : tests 9.1 et 9.2 réussis en local ; compatibilité des jeu
 
 Critère de sortie : tests 9.4 réussis ; latence mesurée et comparée à l'objectif.
 
+État (2026-12-16) : phase terminée. Association, connexion, clavier, souris et libération des touches validés sur émulateur Android face au compagnon (RTT moyen 1,4 ms en local). Tests reportés en phase 6, non bloquants : lecture du code QR avec un vrai appareil photo ; découverte mDNS sur un vrai réseau Wi-Fi ; latence mesurée en Wi-Fi réel ; mise en veille, passage en arrière-plan et reconnexion du smartphone.
+
 ### **8.4. Phase 3 — Interface mobile de contrôle**
 
-- `ControllerRenderer` : coordonnées normalisées, mode paysage.
+- `ControllerRenderer` : coordonnées normalisées, orientation paysage ou portrait verrouillée selon la disposition.
 - Vue native de capture tactile superposée ; suivi indépendant de chaque contact (5 au minimum).
 - Comportements des touches : maintien, tap, bascule, combinaison.
 - Trackpad : déplacement relatif, sensibilité, accélération désactivable, défilement à deux doigts.
@@ -591,6 +599,7 @@ Critère de sortie : session de jeu réelle de 30 minutes sans touche bloquée ;
 
 ### **8.5. Phase 4 — Éditeur de disposition**
 
+- Création d'une disposition avec choix de l'orientation (paysage ou portrait) ; changement ultérieur possible.
 - Ajout, déplacement, redimensionnement, duplication et suppression de composants ; magnétisme sur grille.
 - Panneau de propriétés : libellé, couleur, forme, transparence, comportement, touche ou bouton associé.
 - Séparation entre mode édition et mode jeu.
@@ -610,6 +619,7 @@ Critère de sortie : un profil exporté s'importe correctement sur un smartphone
 
 - Mesures de latence, de fluidité et de consommation sur appareils réels (section 9.5).
 - Tests de robustesse : coupure Wi-Fi, perte de paquets simulée, mise en veille du smartphone, passage en arrière-plan, mise en veille du PC.
+- Tests reportés de la phase 2 sur smartphone réel : association par code QR, découverte mDNS, latence en Wi-Fi réel (liste dans `docs/deferred-tests.md`).
 - Interface en français et en anglais, si retenu.
 - Installateur Windows (MSIX) et APK/AAB Android signés.
 - Guide d'installation et d'utilisation ; rapport de tests.
@@ -655,7 +665,9 @@ Le produit sera considéré comme fonctionnel lorsque les tests suivants seront 
 - Modification de l'apparence.
 - Enregistrement et chargement.
 - Changement de profil.
-- Adaptation à différentes orientations.
+- Création d'une disposition en paysage et d'une disposition en portrait.
+- Orientation respectée et verrouillée dans l'éditeur et en mode jeu, quelle que soit la position du téléphone.
+- Changement d'orientation d'une disposition existante.
 
 ### **9.4. Tests de communication**
 

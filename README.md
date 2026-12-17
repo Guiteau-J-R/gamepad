@@ -12,7 +12,7 @@ The functional and technical spec (French) is [`specifications-sheet.txt`](speci
 | [`protocol/`](protocol/) | Shared protocol v1: [spec](protocol/PROTOCOL.md), key table (`keys.json`), byte-exact test vectors, generators |
 | [`windows/`](windows/) | Windows companion, C# / .NET 10 (`GamePad.App` WPF, `Core`, `Communication`, `Input`, `Tests`) |
 | [`windows/tools/GamePad.Replay/`](windows/tools/GamePad.Replay/) | Console tool that replays scripted phone input through the input engine |
-| [`docs/`](docs/) | Working notes, e.g. the [Phase 1 game compatibility checklist](docs/phase-1-game-compatibility.md) |
+| [`docs/`](docs/) | Working notes: [Phase 1 game compatibility](docs/phase-1-game-compatibility.md), [deferred tests](docs/deferred-tests.md) |
 | [`mobile/`](mobile/) | Android app, React Native + TypeScript (Expo development build) |
 | [`mobile/modules/native-input-engine/`](mobile/modules/native-input-engine/) | Kotlin module: touch capture and UDP state packets in play mode |
 
