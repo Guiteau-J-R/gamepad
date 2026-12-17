@@ -40,6 +40,8 @@ class InputState {
     buttons = 0
   }
 
+  fun keyBitmapEmpty(): Boolean = keyWords.all { it == 0L }
+
   internal fun keyWord(i: Int): Long = keyWords[i]
 
   private fun word(index: Int): Int {

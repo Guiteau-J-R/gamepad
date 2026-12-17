@@ -37,8 +37,7 @@ Fill in one row per game and per mode. ✅ works · ⚠️ partly · ❌ ignored
 
 | Game | Launcher / anti-cheat | Replay elevated? | Keys (WASD, Space, Ctrl, E) | Mouse look | Left/right click | Middle, 4, 5 | Scroll | Notes |
 | ---- | --------------------- | ---------------- | --------------------------- | ---------- | ---------------- | ------------ | ------ | ----- |
-| HITMAN | | No | | | | | | |
-| HITMAN | | Yes | | | | | | |
+| HITMAN World of Assassination | | No | ✅ | ✅ | ✅ | ✅ | ✅ | 2026-12-16: pass without administrator rights; camera speed felt right |
 | GTA V (story mode) | | No | | | | | | |
 | GTA V (story mode) | | Yes | | | | | | |
 | Minecraft (Java) | | No | | | | | | |

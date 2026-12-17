@@ -16,3 +16,5 @@ csharp_style_namespace_declarations = file_scoped:warning
 # Test names read as sentences: Encode_matches_vector
 [tests/**.cs]
 dotnet_diagnostic.CA1707.severity = none
+# The fake phone accepts any certificate on purpose (pairing proofs check the fingerprint)
+dotnet_diagnostic.CA5359.severity = none

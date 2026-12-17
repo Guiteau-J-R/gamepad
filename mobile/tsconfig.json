@@ -4,5 +4,9 @@
     "strict": true,
     "resolveJsonModule": true
   },
-  "include": ["**/*.ts", "**/*.tsx", "../protocol/*.json"]
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    "../protocol/*.json"
+  ]
 }
